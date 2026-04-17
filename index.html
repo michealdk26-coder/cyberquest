@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta property="og:title" content="CyberQuest — Master Cybersecurity Like a Game" />
+  <meta property="og:description" content="Learn real cybersecurity through missions, levels, and challenges. Free for everyone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyberquest-rho.vercel.app" />
   <title>CyberQuest — Hero Section</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +32,19 @@
       box-sizing: border-box;
     }
 
-    html, body {
-      width: 100%;
+    *:focus-visible {
+      outline: 2px solid rgba(0,245,160,0.6);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    html {
       scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      width: 100%;
     }
 
     body {
@@ -133,11 +148,115 @@
       text-decoration: none;
       font-weight: 500;
       font-size: 0.95rem;
+      position: relative;
       transition: color .2s ease;
     }
 
     .nav-links a:hover {
       color: #fff;
+    }
+
+    .nav-links a.active {
+      color: #00f5a0;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 2px;
+      background: #00f5a0;
+      border-radius: 2px;
+    }
+
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 3px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(10, 14, 26, 0.96);
+      padding: 0.65rem 4%;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.86);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 0.62rem 0.35rem;
+      border-radius: 8px;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      background: rgba(255,255,255,0.05);
+      color: #00f5a0;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .anchor-placeholder {
+      height: 1px;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255,255,255,0.06) 20%,
+        rgba(255,255,255,0.06) 80%,
+        transparent 100%);
+      margin: 0;
+    }
+
+    .section-divider-green {
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0,245,160,0.15) 30%,
+        rgba(0,245,160,0.15) 70%,
+        transparent 100%);
     }
 
     .btn {
@@ -283,6 +402,15 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 600;
+    }
+
+    .stat-note {
+      display: block;
+      margin-top: 0.22rem;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .right-col {
@@ -582,6 +710,20 @@
       box-shadow: inset 0 -28px 80px rgba(0, 245, 160, 0.05), 0 20px 45px rgba(0,0,0,0.35);
     }
 
+    .feature-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,180,0,0.1);
+      border: 1px solid rgba(255,180,0,0.2);
+      color: #ffb400;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
     .feature-top {
       display: inline-flex;
       align-items: center;
@@ -860,6 +1002,11 @@
       font-weight: 900;
       letter-spacing: -1px;
       color: #e9fff8;
+    }
+
+    .feature-score-number {
+      display: inline-block;
+      min-width: 2ch;
     }
 
     .score-caption {
@@ -1511,6 +1658,24 @@
       margin-bottom: 1rem;
     }
 
+    .lb-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .lb-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .lb-live {
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
     .lb-title {
       font-size: 1.2rem;
       font-weight: 800;
@@ -2059,6 +2224,1554 @@
       box-shadow: 0 14px 30px rgba(0, 245, 160, 0.14);
     }
 
+    #tools {
+      padding: 6rem 5%;
+      background: #0a0e1a;
+    }
+
+    .tools-shell {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+
+    .tools-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .tools-eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .tools-title {
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 0.8rem;
+    }
+
+    .tools-copy {
+      max-width: 520px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.75;
+      font-size: 0.94rem;
+    }
+
+    .tools-search-wrapper {
+      position: relative;
+    }
+
+    .tools-search-wrapper .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    #tools-search {
+      background: #0f1526;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.8rem 1rem 0.8rem 2.8rem;
+      font-size: 0.9rem;
+      color: white;
+      width: 260px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow .25s;
+    }
+
+    #tools-search::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    #tools-search:focus {
+      border-color: rgba(0,245,160,0.5);
+      box-shadow: 0 0 0 3px rgba(0,245,160,0.12);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.55);
+      background: transparent;
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover {
+      border-color: rgba(0,245,160,0.4);
+      color: #00f5a0;
+    }
+
+    .filter-pill.active {
+      background: #00f5a0;
+      color: #0a0e1a;
+      border-color: #00f5a0;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: #0f1526;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      cursor: default;
+      transform-origin: center;
+    }
+
+    .tool-card.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0,245,160,0.25);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .tool-card.wide {
+      grid-column: span 2;
+    }
+
+    .tool-card.tall .tool-definition {
+      min-height: 7.2em;
+    }
+
+    .tool-accent-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 0;
+    }
+
+    .tool-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-category-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tool-difficulty {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      white-space: nowrap;
+    }
+
+    .difficulty-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .diff-easy { background: #00f5a0; }
+    .diff-medium { background: #ffb400; }
+    .diff-advanced { background: #ff4d4d; }
+
+    .tool-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .tool-icon { font-size: 1.6rem; }
+
+    .tool-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .tool-definition {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-top: 0.5rem;
+    }
+
+    .expand-btn {
+      color: #00f5a0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 0.9rem;
+      display: block;
+    }
+
+    .expand-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    .tool-card.expanded .expand-content {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    .expand-inner {
+      background: rgba(0,0,0,0.3);
+      border-left: 2px solid #00f5a0;
+      border-radius: 0 8px 8px 0;
+      padding: 0.8rem 1rem;
+      margin-top: 0.8rem;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.75;
+    }
+
+    .tool-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      gap: 0.6rem;
+    }
+
+    .tool-level {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .tool-cta-link {
+      font-size: 0.78rem;
+      color: #00f5a0;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tool-cta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00f5a0;
+    }
+
+    .cat-attack .tool-accent-bar { background: #ff4d4d; }
+    .cat-attack .tool-category-badge { background: rgba(255,77,77,0.1); color: #ff4d4d; }
+
+    .cat-defence .tool-accent-bar { background: #00f5a0; }
+    .cat-defence .tool-category-badge { background: rgba(0,245,160,0.1); color: #00f5a0; }
+
+    .cat-malware .tool-accent-bar { background: #ffb400; }
+    .cat-malware .tool-category-badge { background: rgba(255,180,0,0.1); color: #ffb400; }
+
+    .cat-concepts .tool-accent-bar { background: #00d9f5; }
+    .cat-concepts .tool-category-badge { background: rgba(0,217,245,0.1); color: #00d9f5; }
+
+    .cat-protocols .tool-accent-bar { background: #c864ff; }
+    .cat-protocols .tool-category-badge { background: rgba(200,100,255,0.1); color: #c864ff; }
+
+    #no-results {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      grid-column: 1 / -1;
+    }
+
+    .no-results-icon {
+      font-size: 2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .no-results-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .no-results-sub {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.85rem;
+    }
+
+    .tools-banner {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .tools-banner h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .tools-banner p {
+      color: rgba(255,255,255,0.58);
+      font-size: 0.9rem;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.75;
+    }
+
+    .tools-banner-btn {
+      border: 1px solid rgba(0,245,160,0.35);
+      color: #00f5a0;
+      padding: 0.75rem 1.6rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s ease;
+    }
+
+    .tools-banner-btn:hover {
+      background: rgba(0,245,160,0.07);
+    }
+
+    .tools-banner-small {
+      margin-top: 0.65rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    #challenge {
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, #0a0e1a 0%, #0d1220 50%, #0a0e1a 100%);
+    }
+
+    .challenge-shell {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+
+    .challenge-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .challenge-eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .challenge-title {
+      font-size: clamp(2rem, 4.3vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -1.1px;
+      margin-bottom: 0.8rem;
+    }
+
+    .challenge-copy {
+      max-width: 520px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    .live-badge {
+      margin: 1rem auto 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(0,245,160,0.28);
+      background: rgba(0,245,160,0.08);
+      border-radius: 100px;
+      padding: 0.48rem 0.8rem;
+      color: rgba(255,255,255,0.92);
+      font-size: 0.82rem;
+    }
+
+    .challenge-layout {
+      display: grid;
+      grid-template-columns: 58fr 42fr;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .quiz-panel {
+      background: #0f1526;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .quiz-label {
+      color: #00f5a0;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    #quiz-timer {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color: white;
+      transition: color .25s ease;
+    }
+
+    #quiz-timer.low {
+      color: #ff4d4d;
+    }
+
+    .quiz-progress {
+      margin-top: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #progress-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .progress-track {
+      margin-top: 0.4rem;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5);
+      border-radius: 100px;
+      transition: width 0.4s ease;
+    }
+
+    #question-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.7;
+      color: white;
+      margin-bottom: 1.5rem;
+      min-height: 60px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 0.88rem 1.2rem;
+      font-size: 0.9rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      margin-bottom: 0.6rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: rgba(0,245,160,0.35);
+      background: rgba(0,245,160,0.05);
+    }
+
+    .option-btn.correct {
+      background: rgba(0,245,160,0.12);
+      border-color: #00f5a0;
+    }
+
+    .option-btn.wrong {
+      background: rgba(255,77,77,0.1);
+      border-color: #ff4d4d;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .answer-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      margin-left: 0.8rem;
+    }
+
+    .answer-icon.ok {
+      background: rgba(0,245,160,0.16);
+      color: #00f5a0;
+      border: 1px solid rgba(0,245,160,0.45);
+    }
+
+    .answer-icon.bad {
+      background: rgba(255,77,77,0.16);
+      color: #ff4d4d;
+      border: 1px solid rgba(255,77,77,0.4);
+    }
+
+    #explanation-box {
+      display: none;
+      margin-top: 1rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      border-left: 3px solid #00f5a0;
+    }
+
+    #completion-screen {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .completion-score {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .completion-correct {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: -0.3rem;
+    }
+
+    .completion-xp {
+      color: #00f5a0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0.8rem 0;
+    }
+
+    .completion-message {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.5rem;
+    }
+
+    .completion-btn {
+      background: #00f5a0;
+      color: #0a0e1a;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      display: block;
+      margin: 0 auto 0.8rem;
+      width: fit-content;
+      text-decoration: none;
+    }
+
+    .retake-link {
+      color: #00f5a0;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+    }
+
+    .score-panel {
+      position: sticky;
+      top: 90px;
+      background: #0d1829;
+      border: 1px solid rgba(0,217,245,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .score-panel-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #00f5a0;
+      margin-bottom: 1.5rem;
+    }
+
+    .score-svg {
+      width: 180px;
+      height: 180px;
+      display: block;
+      margin: 0 auto 1.5rem;
+    }
+
+    .score-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.7rem;
+    }
+
+    .score-bar-label {
+      flex: 1;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      white-space: nowrap;
+    }
+
+    .score-bar-track {
+      width: 100px;
+      height: 5px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 0.6s ease;
+    }
+
+    .score-fill-phishing { width: 35%; background: #00f5a0; }
+    .score-fill-password { width: 50%; background: #00d9f5; }
+    .score-fill-threat { width: 40%; background: #00f5a0; }
+    .score-fill-network { width: 45%; background: #ffb400; }
+
+    .score-bar-value {
+      font-size: 0.78rem;
+      color: #00f5a0;
+      font-weight: 700;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .score-share-btn {
+      width: 100%;
+      margin-top: 1.5rem;
+      background: transparent;
+      border: 1px solid rgba(0,245,160,0.35);
+      border-radius: 10px;
+      color: #00f5a0;
+      padding: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .score-share-btn:hover {
+      background: rgba(0,245,160,0.07);
+    }
+
+    #xp-counter {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #00f5a0;
+      font-weight: 700;
+    }
+
+    .xp-float {
+      position: absolute;
+      color: #00f5a0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      animation: xpFloat 1s ease forwards;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes xpFloat {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-60px); }
+    }
+
+    #testimonials {
+      padding: 0 0 6rem 0;
+    }
+
+    .ratings-bar {
+      background: rgba(255,255,255,0.025);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 1.4rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 5rem;
+    }
+
+    .ratings-bar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .ratings-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+
+    .rating-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .rating-stars {
+      color: #FFD700;
+      font-size: 0.85rem;
+    }
+
+    .rating-score,
+    .rating-number {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .rating-meta {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .ratings-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #00f5a0;
+      line-height: 1;
+    }
+
+    .testimonials-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 2rem;
+      padding: 0 5%;
+    }
+
+    .testimonials-eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonials-title {
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonials-copy {
+      max-width: 520px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      padding: 0 5%;
+    }
+
+    .testimonial-card {
+      background: #0f1526;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(0,245,160,0.2);
+      transform: translateY(-2px);
+    }
+
+    .testimonial-quote-mark {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 5rem;
+      color: rgba(0,245,160,0.06);
+      font-family: Georgia, serif;
+      line-height: 1;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .testimonial-stars {
+      color: #FFD700;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-quote {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin: 1rem 0;
+    }
+
+    .testimonial-user {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .avatar-green { background: rgba(0,245,160,0.2); }
+    .avatar-purple { background: rgba(200,100,255,0.2); }
+    .avatar-cyan { background: rgba(0,217,245,0.2); }
+    .avatar-amber { background: rgba(255,180,0,0.2); }
+    .avatar-red { background: rgba(255,77,77,0.2); }
+
+    .testimonial-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .testimonial-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .testimonial-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .platform-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 3px 8px;
+      color: rgba(255,255,255,0.45);
+      white-space: nowrap;
+    }
+
+    .press-section {
+      padding: 0 5%;
+      margin-top: 3.5rem;
+    }
+
+    .press-label {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .press-names {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .press-names span {
+      color: rgba(255,255,255,0.2);
+      font-weight: 800;
+      transition: color 0.2s;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .press-techcrunch { font-size: 1.05rem; }
+    .press-forbes { font-size: 1.5rem; }
+    .press-wired { font-size: 1.35rem; }
+    .press-guardian { font-size: 0.92rem; }
+    .press-bbc { font-size: 1.05rem; }
+
+    .press-names span:hover {
+      color: rgba(255,255,255,0.55);
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding: 0 5%;
+    }
+
+    .trust-badge {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 0.75rem 1.3rem;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .testimonials-cta {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 0 5%;
+    }
+
+    .testimonials-cta h3 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .testimonials-cta p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      max-width: 420px;
+      margin: 0.8rem auto 2rem;
+      line-height: 1.7;
+    }
+
+    .testimonials-cta-btn {
+      background: #00f5a0;
+      color: #0a0e1a;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testimonials-cta-meta {
+      margin-top: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+    }
+
+    .download-section {
+      position: relative;
+      padding: 6rem 5% 5.5rem;
+      overflow: hidden;
+    }
+
+    .download-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(0,245,160,0.16), transparent 30%),
+        radial-gradient(circle at 82% 24%, rgba(0,217,245,0.14), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .download-shell {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(2rem, 4vw, 4.5rem);
+      align-items: center;
+      z-index: 1;
+    }
+
+    .download-copy {
+      max-width: 640px;
+    }
+
+    .download-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1rem;
+    }
+
+    .download-title {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 0.96;
+      margin: 0;
+      color: #fff;
+    }
+
+    .download-copy p {
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.67);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    .download-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.65rem 0 2rem;
+    }
+
+    .download-point {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      color: rgba(255,255,255,0.76);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .download-btn {
+      min-width: 190px;
+    }
+
+    .download-copy-link {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .download-copy-link:hover {
+      border-color: rgba(0,217,245,0.85);
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .download-microcopy {
+      margin-top: 0.9rem;
+      color: rgba(255,255,255,0.38);
+      font-size: 0.76rem;
+    }
+
+    .download-visual {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+
+    .download-phone-stack {
+      position: relative;
+      width: min(100%, 520px);
+      height: 620px;
+    }
+
+    .download-phone {
+      position: absolute;
+      width: 260px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(14,20,37,0.98), rgba(8,12,22,0.98));
+      border: 1px solid rgba(255,255,255,0.11);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .download-phone.phone-back {
+      left: 0;
+      top: 38px;
+      transform: rotate(-10deg);
+      opacity: 0.72;
+    }
+
+    .download-phone.phone-front {
+      right: 14px;
+      top: 0;
+      transform: rotate(9deg);
+      z-index: 2;
+    }
+
+    .phone-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1rem 0.8rem;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    .phone-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .phone-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+    }
+
+    .download-phone-screen {
+      margin: 0 0.9rem 0.9rem;
+      border-radius: 24px;
+      min-height: 474px;
+      background:
+        radial-gradient(circle at top, rgba(0,245,160,0.28), transparent 30%),
+        linear-gradient(180deg, rgba(12,18,32,1), rgba(8,12,20,1));
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1rem;
+    }
+
+    .screen-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .screen-card.hero {
+      background: linear-gradient(135deg, rgba(0,245,160,0.16), rgba(0,217,245,0.12));
+      border-color: rgba(0,245,160,0.22);
+    }
+
+    .screen-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .screen-label {
+      color: rgba(255,255,255,0.42);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .screen-value {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .screen-progress {
+      margin-top: 0.75rem;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .screen-progress span {
+      display: block;
+      height: 100%;
+      width: 78%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 14px rgba(0,245,160,0.35);
+    }
+
+    .screen-progress.full span {
+      width: 92%;
+    }
+
+    .screen-module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .screen-card.spaced-top {
+      margin-top: 0.7rem;
+    }
+
+    .screen-module {
+      min-height: 88px;
+      border-radius: 16px;
+      padding: 0.85rem;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .screen-module b {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .screen-module span {
+      color: rgba(255,255,255,0.56);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .screen-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.9rem;
+      color: rgba(255,255,255,0.52);
+      font-size: 0.74rem;
+    }
+
+    .download-floating {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .download-floating .badge {
+      position: absolute;
+      padding: 0.75rem 0.95rem;
+      background: rgba(10,14,26,0.82);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.8rem;
+      box-shadow: 0 16px 28px rgba(0,0,0,0.24);
+    }
+
+    .download-floating .badge.one {
+      top: 64px;
+      right: 4px;
+    }
+
+    .download-floating .badge.two {
+      left: 0;
+      bottom: 108px;
+    }
+
+    .download-floating .badge.three {
+      right: 10px;
+      bottom: 26px;
+    }
+
+    .download-legal {
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.74rem;
+    }
+
+    footer {
+      background: #07090f;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 4rem 5% 2.5rem;
+    }
+
+    .footer-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-cta-strip {
+      background: linear-gradient(135deg, rgba(0,245,160,0.07), rgba(0,217,245,0.04));
+      border: 1px solid rgba(0,245,160,0.12);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-cta-strip h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .footer-cta-strip p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+    }
+
+    .footer-cta-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-cta-btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-cta-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .footer-cta-btn.primary {
+      background: #00f5a0;
+      color: #0a0e1a;
+      border: none;
+    }
+
+    .footer-cta-btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .footer-cta-btn.secondary:hover {
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 0;
+    }
+
+    .footer-brand .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .footer-brand .footer-logo .shield {
+      width: 22px;
+      height: 22px;
+    }
+
+    .footer-brand .footer-logo span {
+      color: #fff;
+    }
+
+    .footer-brand .footer-logo span span,
+    .footer-brand .footer-logo .quest {
+      color: #00f5a0;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      max-width: 260px;
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .footer-social-btn:hover {
+      border-color: rgba(0,245,160,0.4);
+      color: #00f5a0;
+      background: rgba(0,245,160,0.07);
+    }
+
+    .footer-col h4 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-col ul a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .footer-col ul a:hover {
+      color: #fff;
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.8rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255,255,255,0.6);
+    }
+
     @media (max-width: 1024px) {
       .hero {
         grid-template-columns: 1fr;
@@ -2083,6 +3796,27 @@
 
       .levels-title {
         font-size: clamp(2rem, 4.8vw, 3.8rem);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .download-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .download-copy {
+        max-width: 100%;
+      }
+
+      .download-visual {
+        min-height: 560px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
       }
     }
 
@@ -2151,12 +3885,57 @@
       .activity-box {
         max-height: none;
       }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tool-card.wide {
+        grid-column: span 2;
+      }
+
+      .tools-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #tools-search {
+        width: min(420px, 90vw);
+      }
+
+      .challenge-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .score-panel {
+        position: static;
+      }
+
+      .download-points {
+        grid-template-columns: 1fr;
+      }
+
+      .download-phone-stack {
+        width: min(100%, 480px);
+      }
+
+      .download-phone {
+        width: 235px;
+      }
+
+      .footer-cta-strip {
+        padding: 2.4rem 1.8rem;
+      }
     }
 
     @media (max-width: 767px) {
       .nav-links,
       .desktop-cta {
         display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
       }
 
       .nav-inner {
@@ -2373,6 +4152,118 @@
       .community-cta-actions .btn {
         width: 100%;
       }
+
+      #tools {
+        padding: 3rem 4%;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-card,
+      .tool-card.wide {
+        grid-column: span 1;
+        padding: 1.2rem;
+      }
+
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.3rem;
+      }
+
+      .filter-pills::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .filter-pills::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+      }
+
+      #tools-search {
+        width: 100%;
+      }
+
+      .tools-search-wrapper {
+        width: 100%;
+      }
+
+      #challenge {
+        padding: 3rem 4%;
+      }
+
+      .quiz-panel,
+      .score-panel {
+        padding: 1.3rem;
+      }
+
+      .ratings-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        justify-items: center;
+      }
+
+      .ratings-divider {
+        display: none;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .download-section {
+        padding: 4.5rem 4% 5rem;
+      }
+
+      .download-phone-stack {
+        width: min(100%, 410px);
+        height: 560px;
+      }
+
+      .download-visual {
+        min-height: 520px;
+      }
+
+      .download-phone.phone-back {
+        left: -6px;
+      }
+
+      .download-phone.phone-front {
+        right: -6px;
+      }
+
+      .download-phone {
+        width: 205px;
+      }
+
+      .download-floating .badge.one {
+        right: -4px;
+      }
+
+      .download-floating .badge.two {
+        left: -4px;
+      }
+
+      footer {
+        padding: 3rem 5% 2rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-cta-strip {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-cta-actions,
+      .footer-bottom-links {
+        justify-content: center;
+      }
     }
 
     @media (max-width: 430px) {
@@ -2414,25 +4305,171 @@
         letter-spacing: -1px;
       }
     }
+
+    /* ── MOBILE GLOBAL ── */
+    @media (max-width: 768px) {
+      .hero-content h1,
+      .left-col h1 {
+        font-size: 2.2rem;
+        letter-spacing: -1px;
+      }
+
+      .hero-content .cta-group,
+      .cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stats-row,
+      .stats {
+        gap: 1.5rem;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .bento-card-large,
+      .card-large {
+        grid-column: span 1 !important;
+        flex-direction: column !important;
+      }
+
+      .bento-card-wide,
+      .card-score {
+        grid-column: span 1 !important;
+        flex-direction: column !important;
+      }
+
+      .bento-card-community,
+      .community-bottom {
+        grid-column: span 1 !important;
+        flex-direction: column !important;
+      }
+
+      .level-preview-right,
+      .level-ui {
+        display: none !important;
+      }
+
+      .forum-activity-grid,
+      .community-bottom {
+        flex-direction: column;
+      }
+
+      .challenge-layout {
+        grid-template-columns: 1fr !important;
+      }
+
+      .score-panel {
+        position: static !important;
+      }
+
+      .download-layout,
+      .download-shell {
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .phone-back {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .footer-cta-strip {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+
+      .footer-cta-strip .cta-buttons,
+      .footer-cta-strip .footer-cta-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .ratings-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        justify-items: center;
+      }
+
+      .ratings-divider {
+        display: none;
+      }
+
+      .press-names {
+        gap: 1.5rem;
+      }
+
+      .trust-badges {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .download-btn {
+        padding: 0.85rem 1.2rem;
+      }
+
+      .download-btn-name {
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="hero-wrap">
+  <section class="hero-wrap" id="home">
     <header class="navbar" id="navbar">
       <div class="container nav-inner">
-        <a href="#" class="logo" aria-label="CyberQuest home">
+        <a href="#home" class="logo" aria-label="CyberQuest home">
           <span class="shield" aria-hidden="true"></span>
           <span>Cyber<span class="quest">Quest</span></span>
         </a>
 
         <ul class="nav-links">
-          <li><a href="#">Features</a></li>
-          <li><a href="#">Levels</a></li>
-          <li><a href="#">Tools</a></li>
-          <li><a href="#">Community</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#levels">Levels</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#community">Community</a></li>
         </ul>
 
-        <a href="#" class="btn btn-primary desktop-cta">Download App</a>
+        <a href="#download" class="btn btn-primary desktop-cta">Download App</a>
+        <button class="hamburger" aria-label="Toggle menu" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu">
+        <a href="#features">Features</a>
+        <a href="#levels">Levels</a>
+        <a href="#tools">Tools</a>
+        <a href="#community">Community</a>
+        <a href="#download">Download App</a>
       </div>
     </header>
 
@@ -2444,24 +4481,25 @@
         </div>
 
         <h1>
-          Master <span class="accent-green">Cybersecurity</span>
-          Like a <span class="accent-cyan">Game</span>
+          The game that makes you<br>
+          impossible to hack.
         </h1>
 
         <p class="subtext">
-          Learn real-world cybersecurity skills through missions, quizzes, and challenges.
-          Earn XP, unlock levels, and become a certified cyber defender — no experience needed.
+          Hackers don't wait. Neither should you. Learn real skills through missions, quizzes, and challenges.
+          Earn XP, unlock levels, and become a certified cyber defender — no experience, no textbooks, no excuses.
         </p>
 
         <div class="cta-row">
-          <a href="#" class="btn btn-primary">Download Free App</a>
-          <a href="#" class="btn btn-secondary">Watch Demo</a>
+          <a href="#download" class="btn btn-primary">Download Free App</a>
+          <a href="#features" class="btn btn-secondary">See How It Works →</a>
         </div>
 
         <div class="stats">
           <article class="stat-item">
             <div class="stat-value">50K+</div>
             <div class="stat-label">Learners</div>
+            <span class="stat-note">and growing</span>
           </article>
           <article class="stat-item">
             <div class="stat-value">200+</div>
@@ -2539,9 +4577,9 @@
         <span class="scroll-arrow">↓</span>
       </div>
     </main>
-  </div>
+  </section>
 
-  <section class="features-section" aria-label="CyberQuest features">
+  <section class="features-section" id="features" aria-label="CyberQuest features">
     <div class="features-shell">
       <header class="features-head">
         <p class="features-eyebrow">WHY CYBERQUEST</p>
@@ -2551,6 +4589,7 @@
 
       <div class="bento-grid">
         <article class="feature-card card-large">
+          <span class="feature-badge">⭐ Most Popular Feature</span>
           <div class="large-inner">
             <div>
               <p class="feature-top">Core Path</p>
@@ -2646,7 +4685,7 @@
 
             <div class="score-visual" aria-label="Security score preview">
               <div class="score-ring">
-                <span class="score-number">84</span>
+                <span class="score-number feature-score-number">84</span>
               </div>
               <p class="score-caption">Your Security Score</p>
               <div class="score-tags">
@@ -2694,89 +4733,14 @@
     </div>
   </section>
 
-  <section class="community-section" aria-label="CyberQuest community and leaderboard">
-    <div class="community-shell">
-      <header class="community-head">
-        <p class="community-eyebrow">COMMUNITY</p>
-        <h2 class="community-title">Learn together.<br>Rise together.</h2>
-        <p class="community-subtext">
-          Join thousands of learners worldwide. Compete on the leaderboard, share knowledge
-          in the forum, and grow as a community of cyber defenders.
-        </p>
-      </header>
+  <div class="section-divider"></div>
 
-      <div class="leaderboard-box">
-        <div class="lb-head">
-          <div>
-            <h3 class="lb-title">Global Leaderboard</h3>
-            <p class="lb-sub">Updated every 24 hours</p>
-          </div>
-          <div class="lb-toggle" aria-label="Leaderboard range">
-            <button class="lb-toggle-btn active" data-board="week">This Week</button>
-            <button class="lb-toggle-btn" data-board="all">All Time</button>
-          </div>
-        </div>
-
-        <div class="leaderboard-rows" id="leaderboardRows"></div>
-        <button class="mobile-more-btn" id="leaderboardMoreBtn" type="button">Show more</button>
-
-        <p class="lb-foot">
-          <span>Think you can make the top 10?</span>
-          <a href="#">Download the app and start climbing →</a>
-        </p>
-      </div>
-
-      <div class="community-bottom">
-        <div class="forum-box">
-          <div class="forum-head">
-            <div>
-              <h3 class="forum-title">💬 Community Forum</h3>
-              <p class="forum-sub">Real questions. Real answers. Real people.</p>
-            </div>
-            <a href="#" class="forum-join">Join the Community →</a>
-          </div>
-
-          <div id="forumPosts"></div>
-          <button class="forum-more-btn" id="forumMoreBtn" type="button">Show more posts</button>
-        </div>
-
-        <aside class="activity-box" aria-label="Live activity feed">
-          <div class="activity-head">
-            <div>
-              <h3 class="activity-title">⚡ Live Activity</h3>
-              <p class="activity-sub">Happening right now</p>
-            </div>
-            <span class="live-indicator"><span class="live-pulse"></span>Live</span>
-          </div>
-
-          <div class="activity-window">
-            <ul class="activity-list" id="activityList"></ul>
-          </div>
-
-          <div class="activity-foot">
-            <span>500+ learners active today</span>
-            <span class="activity-live"><span class="live-pulse"></span>Live</span>
-          </div>
-        </aside>
-      </div>
-
-      <div class="community-cta-row">
-        <h3>Your spot on the leaderboard is waiting.</h3>
-        <p>Every expert on that list started exactly where you are now.</p>
-        <div class="community-cta-actions">
-          <a href="#" class="btn btn-primary">Join the Community</a>
-          <a href="#" class="btn btn-outline">View Full Leaderboard</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section" aria-label="How CyberQuest works">
+  <section class="journey-section" id="how-it-works" aria-label="How CyberQuest works">
     <div class="journey-shell">
       <header class="journey-head">
         <p class="journey-eyebrow">YOUR JOURNEY</p>
         <h2 class="journey-title">From zero to<br>cyber defender.</h2>
-        <p class="journey-subtext">Four simple steps. Real skills. No prior experience needed.</p>
+        <p class="journey-subtext">No onboarding nightmare.<br>No 47-page manual.<br>Four steps and you're in.</p>
       </header>
 
       <div class="journey-steps">
@@ -2822,17 +4786,14 @@
     </div>
   </section>
 
-  <section class="levels-section" aria-label="Game Levels Showcase">
+  <section class="levels-section" id="levels" aria-label="Game Levels Showcase">
     <div class="levels-shell">
       <header class="levels-head">
         <div class="levels-head-left">
           <p class="levels-eyebrow">THE LEVELS</p>
           <h2 class="levels-title">15 Levels.<br>One mission.</h2>
         </div>
-        <p class="levels-head-right">
-          Start as a Recruit. Fight through missions. Rise to become an Elite Defender.
-          Each level unlocks new skills, harder challenges, and bigger rewards.
-        </p>
+        <p class="levels-head-right">Start as a complete beginner.<br>End as someone hackers genuinely have to work hard to fool.<br>There are 15 steps between those two people.</p>
       </header>
 
       <div class="level-tabs" role="tablist" aria-label="Filter levels by difficulty">
@@ -3011,26 +4972,861 @@
           <p>Download CyberQuest free. No credit card. No experience needed. Just you vs the cyber world.</p>
         </div>
         <div class="levels-cta-right">
-          <a href="#" class="levels-cta-btn">Start Level 01 — Free</a>
+          <a href="#download" class="levels-cta-btn">Start Level 01 — Free</a>
           <p class="levels-cta-meta">🤖 Android &nbsp; • &nbsp;  iOS</p>
         </div>
       </div>
     </div>
   </section>
 
-  <script>
-    const navbar = document.getElementById('navbar');
+  <div class="section-divider"></div>
 
-    const updateNavbarState = () => {
-      if (window.scrollY > 14) {
-        navbar.classList.add('scrolled');
+  <section id="tools" aria-label="Cyber Tools Dictionary">
+    <div class="tools-shell">
+      <header class="tools-header">
+        <div>
+          <p class="tools-eyebrow">KNOW YOUR WEAPONS</p>
+          <h2 class="tools-title">Every threat has a name.<br>Now you'll know it too.</h2>
+          <p class="tools-copy">
+            Hackers count on your ignorance. We're ending that.
+            Here's every tool, attack, and defence strategy — explained like a human, not a textbook.
+          </p>
+        </div>
+
+        <div class="tools-search-wrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="tools-search" type="text" placeholder="Search a term..." aria-label="Search tools" />
+        </div>
+      </header>
+
+      <div class="filter-pills" aria-label="Tool categories">
+        <button class="filter-pill active" data-filter="all" type="button">All</button>
+        <button class="filter-pill" data-filter="attack" type="button">Attack</button>
+        <button class="filter-pill" data-filter="defence" type="button">Defence</button>
+        <button class="filter-pill" data-filter="malware" type="button">Malware</button>
+        <button class="filter-pill" data-filter="concepts" type="button">Concepts</button>
+        <button class="filter-pill" data-filter="protocols" type="button">Protocols</button>
+      </div>
+
+      <div class="tools-grid" id="tools-grid">
+        <article class="tool-card cat-attack wide" data-category="attack" data-name="Phishing">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row">
+            <span class="tool-category-badge">Attack</span>
+            <span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span>
+          </div>
+          <div class="tool-name-row"><span class="tool-icon">🎣</span><h3 class="tool-name">Phishing</h3></div>
+          <p class="tool-definition">When a criminal pretends to be someone you trust — your bank, your boss, PayPal — to steal your password or money. It arrives as an email, text, or call.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">You get an email from 'support@paypa1.com' (not paypal.com). It asks you to 'verify your account urgently'. You click. You type your password. It goes straight to a criminal in another country.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 3</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-defence" data-category="defence" data-name="Firewall">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Defence</span><span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🧱</span><h3 class="tool-name">Firewall</h3></div>
+          <p class="tool-definition">Your device's bodyguard. It stands between you and the internet, blocking suspicious traffic from getting in or out.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A hacker tries to connect to your laptop remotely. Your firewall recognises the suspicious request and blocks it silently — you never even know the attack happened.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 6</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-malware tall" data-category="malware" data-name="Ransomware">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Malware</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">💰</span><h3 class="tool-name">Ransomware</h3></div>
+          <p class="tool-definition">A virus that locks every file on your device — photos, documents, everything. Then criminals demand money to unlock them. Most victims never get their files back.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A hospital in Lagos downloads a fake invoice email attachment. Within hours, 10,000 patient records are encrypted. The criminals demand ₦50 million in Bitcoin. The hospital cannot treat patients.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 7</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-defence" data-category="defence" data-name="VPN">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Defence</span><span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🔒</span><h3 class="tool-name">VPN</h3></div>
+          <p class="tool-definition">A tunnel between your device and the internet that encrypts everything passing through it. Nobody can see what you're doing — not your ISP, not hackers, not anyone.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">You're on the airport Wi-Fi. Without a VPN, the guy three seats away with a laptop can see every website you visit and steal your passwords. With a VPN? He sees nothing but noise.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 4</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-attack" data-category="attack" data-name="SQL Injection">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Attack</span><span class="tool-difficulty"><span class="difficulty-dot diff-advanced"></span>Advanced</span></div>
+          <div class="tool-name-row"><span class="tool-icon">💉</span><h3 class="tool-name">SQL Injection</h3></div>
+          <p class="tool-definition">A hacker types special code into a website's search box or login field. If the site is poorly built, the code runs on the database and leaks every user's data.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A hacker types: ' OR '1'='1 into a banking login form. The bank's database thinks it's a valid command. It returns every account in the system.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 13</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-defence" data-category="defence" data-name="Two-Factor Auth">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Defence</span><span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span></div>
+          <div class="tool-name-row"><span class="tool-icon">📱</span><h3 class="tool-name">Two-Factor Auth</h3></div>
+          <p class="tool-definition">A second lock on your account. Even if someone steals your password, they still can't get in without a code sent to your phone.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">Your Instagram password gets leaked in a data breach. The hacker tries to log in. But Instagram sends a code to your phone. The hacker has your password — but not your phone. They're locked out.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 2</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-malware" data-category="malware" data-name="Trojan Horse">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Malware</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🐴</span><h3 class="tool-name">Trojan Horse</h3></div>
+          <p class="tool-definition">Malware hiding inside something that looks completely innocent — a free app, a cracked game, a PDF file. You install the gift. The malware installs itself.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">You download 'Free_Photoshop_2024.exe' from a random website. It installs Photoshop. It also secretly installs a keylogger that records every password you type and sends it to hackers.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 7</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-concepts wide" data-category="concepts" data-name="Encryption">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Concepts</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🔑</span><h3 class="tool-name">Encryption</h3></div>
+          <p class="tool-definition">The process of scrambling data so that only the intended person can read it. Think of it as a lock that only the right key can open.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">When you send a WhatsApp message, it's encrypted the moment it leaves your phone. Not WhatsApp, not your government, not your network provider — nobody can read it except the person you sent it to.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 9</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-attack" data-category="attack" data-name="DDoS Attack">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Attack</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">💥</span><h3 class="tool-name">DDoS Attack</h3></div>
+          <p class="tool-definition">Thousands of infected computers flood a website with fake traffic at the same time, crashing it so you can't access it. Like a traffic jam — except the cars are fake.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">Hackers use 50,000 hijacked computers to send requests to a bank's website every millisecond. The server collapses. The bank's app goes down for 6 hours. Millions of customers can't access their money.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 11</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-concepts" data-category="concepts" data-name="Social Engineering">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Concepts</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🎭</span><h3 class="tool-name">Social Engineering</h3></div>
+          <p class="tool-definition">Hacking the human, not the computer. Manipulating people psychologically to reveal passwords, grant access, or transfer money — using fear, urgency, or trust.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">Someone calls your office pretending to be from IT support. 'We've detected a breach on your account. I need your password to fix it immediately.' You panic. You give it. There was no breach — until now.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 8</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-attack" data-category="attack" data-name="Zero-Day Exploit">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Attack</span><span class="tool-difficulty"><span class="difficulty-dot diff-advanced"></span>Advanced</span></div>
+          <div class="tool-name-row"><span class="tool-icon">⚠️</span><h3 class="tool-name">Zero-Day Exploit</h3></div>
+          <p class="tool-definition">An attack targeting a vulnerability that the software company doesn't know exists yet. There's no patch. There's no defence. It's the most dangerous kind of attack.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">Hackers discover a flaw in WhatsApp that lets them read your messages just by calling your number — even if you don't answer. WhatsApp doesn't know it exists yet. Hackers sell it for $1 million.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 13</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-protocols" data-category="protocols" data-name="HTTPS">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Protocols</span><span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🌐</span><h3 class="tool-name">HTTPS</h3></div>
+          <p class="tool-definition">The secure version of the internet's language. When a website uses HTTPS, your connection to it is encrypted. You'll see a padlock in your browser.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">You're buying something online. The URL starts with 'http://' — no S. Your card details travel across the internet completely exposed. Anyone monitoring your network can steal them.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 4</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-malware" data-category="malware" data-name="Keylogger">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Malware</span><span class="tool-difficulty"><span class="difficulty-dot diff-medium"></span>Medium</span></div>
+          <div class="tool-name-row"><span class="tool-icon">⌨️</span><h3 class="tool-name">Keylogger</h3></div>
+          <p class="tool-definition">Secret software that records every key you press — your passwords, your messages, your bank PIN — and sends it all to a hacker.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A keylogger is secretly installed on a shared office computer. Every employee who logs into their bank account has their credentials recorded and stolen. They don't find out until their accounts are emptied.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 7</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-concepts" data-category="concepts" data-name="Penetration Testing">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Concepts</span><span class="tool-difficulty"><span class="difficulty-dot diff-advanced"></span>Advanced</span></div>
+          <div class="tool-name-row"><span class="tool-icon">🧪</span><h3 class="tool-name">Penetration Testing</h3></div>
+          <p class="tool-definition">Paying ethical hackers to try to break into your own systems — before real criminals do. Find the holes before they're exploited.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A Nigerian fintech company hires ethical hackers. In 3 days, the hackers find a vulnerability in the login system that would have let anyone access any account. It gets fixed before any real attack.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 13</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <article class="tool-card cat-malware" data-category="malware" data-name="Spyware">
+          <span class="tool-accent-bar"></span>
+          <div class="tool-top-row"><span class="tool-category-badge">Malware</span><span class="tool-difficulty"><span class="difficulty-dot diff-easy"></span>Easy</span></div>
+          <div class="tool-name-row"><span class="tool-icon">👀</span><h3 class="tool-name">Spyware</h3></div>
+          <p class="tool-definition">Software that secretly watches everything you do on your device — your location, your messages, your camera — and sends it to someone else.</p>
+          <button class="expand-btn" type="button">See real example ↓</button>
+          <div class="expand-content"><div class="expand-inner">A free flashlight app on your phone asks for access to your camera, microphone, and contacts. You tap 'Allow'. It silently records your conversations and sells your location data to advertisers. Some versions are used by abusers to track partners.</div></div>
+          <div class="tool-bottom-row"><span class="tool-level">Taught in Level 7</span><a class="tool-cta-link" href="#download"><span class="tool-cta-dot"></span>Learn in app →</a></div>
+        </article>
+
+        <div id="no-results">
+          <p class="no-results-icon">🔍</p>
+          <p class="no-results-title">No results for '<span id="no-results-query">...</span>'</p>
+          <p class="no-results-sub">Try 'phishing', 'VPN', or 'malware'</p>
+        </div>
+      </div>
+
+      <div class="tools-banner">
+        <h3>200+ tools and terms inside the app</h3>
+        <p>
+          This is just the preview. Inside CyberQuest every term comes with interactive simulations,
+          real quizzes, and missions that force you to actually use what you learn.
+        </p>
+        <a href="#download" class="tools-banner-btn">Unlock Full Dictionary in App →</a>
+        <p class="tools-banner-small">Unlocked level by level as you progress</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge" aria-label="Daily challenge and live score demo">
+    <div class="challenge-shell">
+      <header class="challenge-head">
+        <p class="challenge-eyebrow">LIVE DEMO</p>
+        <h2 class="challenge-title">Would you fall for a cyberattack?<br>Find out. <span class="accent-green">Right now.</span></h2>
+        <p class="challenge-copy">
+          This is a real preview of what CyberQuest feels like. Answer 5 questions.
+          Get your personal security score. No download needed.
+        </p>
+        <div class="live-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Live — your score updates in real time</span>
+        </div>
+      </header>
+
+      <div class="challenge-layout">
+        <div class="quiz-panel" id="quiz-panel">
+          <div id="quiz-main">
+            <div class="quiz-head">
+              <p class="quiz-label">🧠 Daily Challenge</p>
+              <p id="quiz-timer">02:00</p>
+            </div>
+
+            <div class="quiz-progress">
+              <p id="progress-label">Question 1 of 5</p>
+              <div class="progress-track"><div id="progress-fill"></div></div>
+            </div>
+
+            <p id="question-text"></p>
+            <div id="options-container"></div>
+            <div id="explanation-box"></div>
+          </div>
+
+          <div id="completion-screen">
+            <p class="completion-score" id="final-score">0 / 5</p>
+            <p class="completion-correct">Correct</p>
+            <p class="completion-xp" id="final-xp">⚡ +0 XP Earned</p>
+            <p class="completion-message" id="performance-message"></p>
+            <a href="#download" class="completion-btn">Start Full Game in App →</a>
+            <button class="retake-link" id="retake-quiz" type="button">Retake Quiz</button>
+          </div>
+        </div>
+
+        <aside class="score-panel" id="score-panel" aria-label="Live security score">
+          <p class="score-panel-label">YOUR SECURITY SCORE</p>
+
+          <svg class="score-svg" viewBox="0 0 180 180" aria-label="Security score circle">
+            <defs>
+              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00f5a0"></stop>
+                <stop offset="100%" stop-color="#00d9f5"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="90" r="75" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="10"></circle>
+            <circle id="score-arc" cx="90" cy="90" r="75" fill="none" stroke="url(#scoreGradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="471" stroke-dashoffset="273" transform="rotate(-90 90 90)"></circle>
+            <text id="score-number" x="90" y="84" font-size="32" font-weight="bold" fill="white" text-anchor="middle">42</text>
+            <text x="90" y="102" font-size="13" fill="rgba(255,255,255,0.35)" text-anchor="middle">/100</text>
+            <text id="score-label" x="90" y="120" font-size="11" fill="#ffb400" text-anchor="middle">Developing</text>
+          </svg>
+
+          <div class="score-bar-row">
+            <span class="score-bar-label">🎣 Phishing Awareness</span>
+            <div class="score-bar-track"><div id="bar-phishing" class="score-bar-fill score-fill-phishing"></div></div>
+            <span class="score-bar-value" id="value-phishing">35%</span>
+          </div>
+          <div class="score-bar-row">
+            <span class="score-bar-label">🔐 Password Hygiene</span>
+            <div class="score-bar-track"><div id="bar-password" class="score-bar-fill score-fill-password"></div></div>
+            <span class="score-bar-value" id="value-password">50%</span>
+          </div>
+          <div class="score-bar-row">
+            <span class="score-bar-label">🛡️ Threat Detection</span>
+            <div class="score-bar-track"><div id="bar-threat" class="score-bar-fill score-fill-threat"></div></div>
+            <span class="score-bar-value" id="value-threat">40%</span>
+          </div>
+          <div class="score-bar-row">
+            <span class="score-bar-label">🌐 Network Safety</span>
+            <div class="score-bar-track"><div id="bar-network" class="score-bar-fill score-fill-network"></div></div>
+            <span class="score-bar-value" id="value-network">45%</span>
+          </div>
+
+          <button class="score-share-btn" id="share-score" type="button">Share My Score 🔗</button>
+          <p id="xp-counter">⚡ 0 XP earned this session</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="community-section" id="community" aria-label="CyberQuest community and leaderboard">
+    <div class="community-shell">
+      <header class="community-head">
+        <p class="community-eyebrow">COMMUNITY</p>
+        <h2 class="community-title">Learn together.<br>Rise together.</h2>
+        <p class="community-subtext">Every single person on that board remembers being exactly where you are.<br>The board doesn't care about your background.<br>It only cares about your streak.</p>
+      </header>
+
+      <div class="leaderboard-box">
+        <div class="lb-head">
+          <div class="lb-head-left">
+            <div class="lb-title-row">
+              <h3 class="lb-title">Global Leaderboard</h3>
+              <span class="live-indicator lb-live"><span class="live-pulse"></span>Live</span>
+            </div>
+            <p class="lb-sub">Updated every 24 hours</p>
+          </div>
+          <div class="lb-toggle" aria-label="Leaderboard range">
+            <button class="lb-toggle-btn active" data-board="week">This Week</button>
+            <button class="lb-toggle-btn" data-board="all">All Time</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-rows" id="leaderboardRows"></div>
+        <button class="mobile-more-btn" id="leaderboardMoreBtn" type="button">Show more</button>
+
+        <p class="lb-foot">
+          <span>Think you can make the top 10?</span>
+          <a href="#download">Download the app and start climbing →</a>
+        </p>
+      </div>
+
+      <div class="community-bottom">
+        <div class="forum-box">
+          <div class="forum-head">
+            <div>
+              <h3 class="forum-title">💬 Community Forum</h3>
+              <p class="forum-sub">Real questions. Real answers. Real people.</p>
+            </div>
+            <a href="#community" class="forum-join">Join the Community →</a>
+          </div>
+
+          <div id="forumPosts"></div>
+          <button class="forum-more-btn" id="forumMoreBtn" type="button">Show more posts</button>
+        </div>
+
+        <aside class="activity-box" aria-label="Live activity feed">
+          <div class="activity-head">
+            <div>
+              <h3 class="activity-title">⚡ Live Activity</h3>
+              <p class="activity-sub">Happening right now</p>
+            </div>
+            <span class="live-indicator"><span class="live-pulse"></span>Live</span>
+          </div>
+
+          <div class="activity-window">
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+
+          <div class="activity-foot">
+            <span>500+ learners active today</span>
+            <span class="activity-live"><span class="live-pulse"></span>Live</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="community-cta-row">
+        <h3>Ada K. from Nigeria hit Rank #1<br>in 6 weeks. She had zero experience.</h3>
+        <p>Every single person on that board remembers being exactly where you are. The board doesn't care about your background. It only cares about your streak.</p>
+        <div class="community-cta-actions">
+          <a href="#community" class="btn btn-primary">Join the Community</a>
+          <a href="#community" class="btn btn-outline">View Full Leaderboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" aria-label="Testimonials and trust">
+    <div class="ratings-bar">
+      <div class="ratings-bar-item">
+        <span class="rating-label">Google Play</span>
+        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rating-score">4.9 / 5.0</span>
+        <span class="rating-meta">2,400+ ratings</span>
+      </div>
+      <div class="ratings-divider"></div>
+      <div class="ratings-bar-item">
+        <span class="rating-label">App Store</span>
+        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rating-score">4.8 / 5.0</span>
+        <span class="rating-meta">1,800+ ratings</span>
+      </div>
+      <div class="ratings-divider"></div>
+      <div class="ratings-bar-item">
+        <span class="ratings-big">50,000+</span>
+        <span class="rating-label">Active Learners</span>
+      </div>
+      <div class="ratings-divider"></div>
+      <div class="ratings-bar-item">
+        <span class="ratings-big">87%</span>
+        <span class="rating-label">Course Completion</span>
+      </div>
+    </div>
+
+    <header class="testimonials-head">
+      <p class="testimonials-eyebrow">REAL PEOPLE. REAL RESULTS.</p>
+      <h2 class="testimonials-title">They were beginners once.<br><span class="accent-green">Look at them now.</span></h2>
+      <p class="testimonials-copy">
+        These aren't actors. These are teachers, engineers, students, parents and business owners
+        from Lagos, London, Mumbai and everywhere in between — who decided to stop being vulnerable.
+      </p>
+    </header>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">Week 2. I spotted a phishing email sent to our entire company. I reported it before anyone clicked. The IT team said it was a sophisticated attack that would have cost us millions. My manager still talks about it.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-green">CO</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Chidi Okafor</span>
+            <span class="testimonial-role">Marketing Manager · Lagos, Nigeria</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">I failed Q3 of the daily challenge 17 times before I finally understood social engineering. That failure is why I haven't been tricked since. Now on Level 11. My university lecturer doesn't teach this well.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-purple">PS</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Priya Sharma</span>
+            <span class="testimonial-role">CS Student · Mumbai, India</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">Made all 20 of my team members complete Level 1 to 5. Phishing simulation failure rate: 40% before CyberQuest. 6% after. In two months. The board asked how we did it.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-cyan">JW</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">James Whitfield</span>
+            <span class="testimonial-role">IT Manager · London, UK</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">I'm a nurse. I know nothing about technology — I kept saying that for years. After 6 weeks on CyberQuest I realised I actually know quite a lot. The AI mentor never made me feel stupid for asking basic questions.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-amber">FA</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Fatima Al-Rashid</span>
+            <span class="testimonial-role">Registered Nurse · Johannesburg, SA</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">Put 'CyberQuest — Ethical Hacker Level' on my CV under certifications. Got called for an interview the same week. The interviewer said it showed initiative. I got the job. Junior analyst role. Starting next month.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-red">CM</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Carlos Mendez</span>
+            <span class="testimonial-role">Junior Security Analyst · São Paulo, Brazil</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">I set it up for my 14-year-old because she kept clicking random links. Now she corrects me when I make security mistakes. I never expected to feel proud watching my daughter outsmart hackers.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-green">SC</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Sarah Chen</span>
+            <span class="testimonial-role">Software Developer & Parent · Toronto, Canada</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">I teach secondary school. I made the Cyber Lab 'spot the phishing email' exercise part of my ICT class. 25 students. 23 passed on first attempt. The other 2 passed the following week. It works because it feels like a game.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-purple">AD</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Amara Diallo</span>
+            <span class="testimonial-role">ICT Teacher · Accra, Ghana</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">Day 52 streak. I have tried and failed at Duolingo more times than I can count. This is the first app I have genuinely kept coming back to. The leaderboard competition is embarrassingly motivating for a 34-year-old.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-cyan">YT</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Yuki Tanaka</span>
+            <span class="testimonial-role">Graphic Designer · Tokyo, Japan</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">I run a small e-commerce business. I can't afford an IT team. In the past year I've received 3 attempts to compromise my payment system. I caught all 3. CyberQuest taught me exactly what to look for.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-amber">KB</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Kofi Boateng</span>
+            <span class="testimonial-role">E-commerce Founder · Kumasi, Ghana</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">Ranked #47 globally. I know that's not the top 10 yet but six months ago I thought cybersecurity was only for developers. Now I'm studying for a CompTIA Security+ alongside this app. The foundation it gave me is real.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-cyan">AM</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Aisha Mwangi</span>
+            <span class="testimonial-role">University Student · Nairobi, Kenya</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">As a consultant I've sat through hundreds of cybersecurity training sessions. Most are forgettable. CyberQuest is the only one I've seen where employees actually finish it and then talk about it at lunch. That's the real benchmark.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-green">DO</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">David Osei</span>
+            <span class="testimonial-role">Cybersecurity Consultant · Accra, Ghana</span>
+          </div>
+          <span class="platform-badge">Google Play</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-quote">No consistent internet. No laptop. Just my phone and the offline mode. I completed Level 8 on a bus journey from Abuja to Lagos. Whoever decided to make it work offline — thank you. You thought about people like me.</p>
+        <hr class="testimonial-divider">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar avatar-purple">EN</div>
+          <div class="testimonial-info">
+            <span class="testimonial-name">Emeka Nwosu</span>
+            <span class="testimonial-role">Civil Servant · Abuja, Nigeria</span>
+          </div>
+          <span class="platform-badge">App Store</span>
+        </div>
+      </article>
+    </div>
+
+    <section class="press-section" aria-label="As seen in">
+      <p class="press-label">AS SEEN IN</p>
+      <div class="press-names">
+        <span class="press-techcrunch">TechCrunch</span>
+        <span class="press-forbes">Forbes</span>
+        <span class="press-wired">WIRED</span>
+        <span class="press-guardian">The Guardian</span>
+        <span class="press-bbc">BBC Tech</span>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-badge">🔒 256-bit Encryption</div>
+        <div class="trust-badge">✅ We never sell your data</div>
+        <div class="trust-badge">🆓 Free forever — no tricks</div>
+        <div class="trust-badge">🌍 10+ Languages</div>
+      </div>
+    </section>
+
+    <div class="testimonials-cta">
+      <h3>Join them.</h3>
+      <p>50,000 people decided to stop being vulnerable. That decision took about 10 seconds. The knowledge lasts a lifetime.</p>
+      <a href="#download" class="testimonials-cta-btn">⬇ Download Free — Start Today</a>
+      <div class="testimonials-cta-meta">✓ Free &nbsp; ✓ No card &nbsp; ✓ Android &amp; iOS</div>
+    </div>
+  </section>
+
+  <section id="download" class="download-section" aria-label="Download CyberQuest">
+    <div class="download-shell">
+      <div class="download-copy">
+        <p class="download-eyebrow">DOWNLOAD THE APP</p>
+        <h2 class="download-title">Take CyberQuest with you everywhere.</h2>
+        <p>
+          Learn on the bus, in class, at work or on your couch. Download the app and turn every spare
+          minute into a cyber-defense win with bite-sized missions, offline lessons and streak rewards.
+        </p>
+
+        <div class="download-points">
+          <div class="download-point">⚡ 5-minute missions that fit real life</div>
+          <div class="download-point">🔒 Offline lessons for low-data learning</div>
+          <div class="download-point">🏆 Daily XP, badges and streaks</div>
+          <div class="download-point">📲 Android &amp; iOS ready</div>
+        </div>
+
+        <div class="download-actions">
+          <a href="https://play.google.com/store/games" target="_blank" rel="noopener noreferrer" class="btn btn-primary download-btn">Get it on Google Play</a>
+          <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary download-btn">Download on the App Store</a>
+          <button type="button" class="btn download-copy-link" id="downloadCopyLink">Copy download link</button>
+        </div>
+
+        <div class="download-microcopy">Free forever • No credit card • Join in under 30 seconds</div>
+        <div class="download-legal">Requires iOS 15+ or Android 9+. Works best with the latest app update.</div>
+      </div>
+
+      <div class="download-visual" aria-hidden="true">
+        <div class="download-phone-stack">
+          <div class="download-floating">
+            <div class="badge one">🚀 4.9/5 store rating</div>
+            <div class="badge two">🎯 10 lessons offline</div>
+            <div class="badge three">🛡️ Built for beginners</div>
+          </div>
+
+          <article class="download-phone phone-back">
+            <div class="phone-topbar">
+              <span>CyberQuest</span>
+              <div class="phone-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="download-phone-screen">
+              <div class="screen-card hero">
+                <div class="screen-row">
+                  <div>
+                    <div class="screen-label">Current streak</div>
+                    <div class="screen-value">12 days 🔥</div>
+                  </div>
+                  <div class="screen-value">+48 XP</div>
+                </div>
+                <div class="screen-progress"><span></span></div>
+              </div>
+              <div class="screen-module-grid">
+                <div class="screen-module"><b>Phishing Hunt</b><span>Spot the fake link before the clock runs out.</span></div>
+                <div class="screen-module"><b>Shield Quiz</b><span>Use clues to defend your account in 60 seconds.</span></div>
+                <div class="screen-module"><b>Boss Mode</b><span>Face a real-world breach scenario with friends.</span></div>
+                <div class="screen-module"><b>Offline Pack</b><span>Download lessons for travel and low-data sessions.</span></div>
+              </div>
+              <div class="screen-footer"><span>Level 06</span><span>Elite Defender</span></div>
+            </div>
+          </article>
+
+          <article class="download-phone phone-front">
+            <div class="phone-topbar">
+              <span>CyberQuest</span>
+              <div class="phone-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="download-phone-screen">
+              <div class="screen-card hero">
+                <div class="screen-row">
+                  <div>
+                    <div class="screen-label">Today’s mission</div>
+                    <div class="screen-value">Beat the challenge</div>
+                  </div>
+                  <div class="screen-value">92/100</div>
+                </div>
+                <div class="screen-progress full"><span></span></div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-row">
+                  <div>
+                    <div class="screen-label">Mentor tip</div>
+                    <div class="screen-value">Check sender domain</div>
+                  </div>
+                  <div>💡</div>
+                </div>
+              </div>
+              <div class="screen-module-grid">
+                <div class="screen-module"><b>Security Score</b><span>Track your progress as you complete each challenge.</span></div>
+                <div class="screen-module"><b>Live Leaderboard</b><span>Climb with your class, coworkers or community.</span></div>
+              </div>
+              <div class="screen-card spaced-top">
+                <div class="screen-row">
+                  <div>
+                    <div class="screen-label">Reward unlocked</div>
+                    <div class="screen-value">Cyber Shield Badge</div>
+                  </div>
+                  <div>🏅</div>
+                </div>
+              </div>
+              <div class="screen-footer"><span>Offline ready</span><span>1 tap to start</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider section-divider-green"></div>
+
+  <footer id="footer">
+    <div class="footer-shell">
+      <div class="footer-cta-strip">
+        <div>
+          <h3>The cyber world isn't waiting.</h3>
+          <p>Neither should you.</p>
+        </div>
+
+        <div class="footer-cta-actions">
+          <a href="#download" class="footer-cta-btn primary">⬇ Download Free</a>
+          <a href="#features" class="footer-cta-btn secondary">Learn More</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="#home" class="footer-logo" aria-label="CyberQuest home">
+            <span class="shield" aria-hidden="true"></span>
+            <span>Cyber<span class="quest">Quest</span></span>
+          </a>
+
+          <p class="footer-tagline">The game that makes you impossible to hack.</p>
+
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#" class="footer-social-btn" aria-label="X">𝕏</a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social-btn" aria-label="Instagram">📷</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>PRODUCT</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#levels">Game Levels</a></li>
+            <li><a href="#tools">Tools Dictionary</a></li>
+            <li><a href="#challenge">Daily Challenge</a></li>
+            <li><a href="#download">Download App</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>COMMUNITY</h4>
+          <ul>
+            <li><a href="#community">Leaderboard</a></li>
+            <li><a href="#community">Forum</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#download">Blog</a></li>
+            <li><a href="#download">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Report a Bug</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="current-year"></span> CyberQuest. All rights reserved. Built with 🛡️ for the world.</p>
+
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar') || document.querySelector('nav');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const mobileNavLinks = document.querySelectorAll('.mobile-menu a');
+
+    const updateNavOnScroll = () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'rgba(10,14,26,0.98)';
+        navbar.style.borderBottom = '1px solid rgba(0,245,160,0.12)';
+        navbar.style.backdropFilter = 'blur(24px)';
       } else {
-        navbar.classList.remove('scrolled');
+        navbar.style.background = 'rgba(10,14,26,0.75)';
+        navbar.style.borderBottom = '1px solid rgba(255,255,255,0.07)';
       }
+
+      let current = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      const allNavLinks = [...navLinks, ...mobileNavLinks];
+      allNavLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
     };
 
-    updateNavbarState();
-    window.addEventListener('scroll', updateNavbarState, { passive: true });
+    updateNavOnScroll();
+    window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.mobile-menu a').forEach((link) => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          mobileMenu.classList.remove('open');
+        });
+      });
+    }
 
     const journeySteps = document.querySelectorAll('.journey-step');
 
@@ -3102,6 +5898,563 @@
       card.style.transitionDelay = `${Math.min(index * 45, 420)}ms`;
       levelObserver.observe(card);
     });
+
+    const searchInput = document.querySelector('#tools-search');
+    const toolCards = document.querySelectorAll('.tool-card');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const noResults = document.getElementById('no-results');
+    const noResultsQuery = document.getElementById('no-results-query');
+
+    let activeToolCategory = 'all';
+
+    const applyToolsFilters = () => {
+      if (!searchInput || !toolCards.length) return;
+
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+
+      toolCards.forEach((card) => {
+        const name = card.dataset.name.toLowerCase();
+        const def = card.querySelector('.tool-definition').textContent.toLowerCase();
+        const category = card.dataset.category;
+
+        const categoryMatch = activeToolCategory === 'all' || category === activeToolCategory;
+        const queryMatch = name.includes(query) || def.includes(query);
+        const match = categoryMatch && queryMatch;
+
+        if (match) {
+          card.classList.remove('hidden');
+          card.style.display = 'block';
+          requestAnimationFrame(() => {
+            card.style.opacity = '1';
+            card.style.transform = '';
+          });
+          visible += 1;
+        } else {
+          card.classList.add('hidden');
+          setTimeout(() => {
+            if (card.classList.contains('hidden')) {
+              card.style.display = 'none';
+            }
+          }, 220);
+        }
+      });
+
+      if (noResults) {
+        const showEmpty = visible === 0;
+        noResults.style.display = showEmpty ? 'block' : 'none';
+        if (noResultsQuery) {
+          noResultsQuery.textContent = query || '...';
+        }
+      }
+    };
+
+    if (searchInput) {
+      searchInput.addEventListener('keyup', applyToolsFilters);
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach((el) => el.classList.remove('active'));
+        pill.classList.add('active');
+        activeToolCategory = pill.dataset.filter;
+        applyToolsFilters();
+      });
+    });
+
+    document.querySelectorAll('.tool-card .expand-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.tool-card');
+        if (!card) return;
+
+        card.classList.toggle('expanded');
+        btn.textContent = card.classList.contains('expanded') ? 'Hide ↑' : 'See real example ↓';
+      });
+    });
+
+    applyToolsFilters();
+
+    const challengeQuestions = [
+      {
+        text: "You get an email from 'support@paypa1.com' (not paypal.com) asking you to verify your account. What's the first thing you check?",
+        options: [
+          "The email looks real, so I click the link",
+          "The sender address — 'paypa1' is not 'paypal'",
+          "I reply to ask if it's real",
+          "I forward it to a friend to check"
+        ],
+        correct: 1,
+        explanationCorrect: "Spot on. The domain 'paypa1.com' uses the number 1 instead of the letter l. This is called typosquatting — one of the most common phishing tricks. Always check the sender address first.",
+        explanationWrong: "The sender address is the first clue. 'paypa1.com' uses a number 1 instead of the letter l. Criminals register near-identical domains to trick victims who don't look closely.",
+        category: 'phishing'
+      },
+      {
+        text: "Which of these passwords would take a computer the longest to crack?",
+        options: [
+          "Nigeria2024!",
+          "P@ssw0rd",
+          "Tr0ub4dor&3#Sky",
+          "MyNameIs_Chidi99"
+        ],
+        correct: 2,
+        explanationCorrect: "Correct. Length + randomness = strength. 'Tr0ub4dor&3#Sky' has 15 characters mixing everything. A modern computer would take billions of years to crack it. 'Nigeria2024!' would take minutes — it's too predictable.",
+        explanationWrong: "'Tr0ub4dor&3#Sky' wins. Length and randomness are what matter. Predictable patterns like names, years, and country names are the first things hackers' tools try.",
+        category: 'password'
+      },
+      {
+        text: "A pop-up appears on your screen: 'VIRUS DETECTED! Call +1-800-555-0199 immediately to protect your computer!' What is this?",
+        options: [
+          "A real virus warning from Windows",
+          "My antivirus found something",
+          "A scareware scam — designed to make me panic",
+          "I should call the number to be safe"
+        ],
+        correct: 2,
+        explanationCorrect: "Exactly right. This is scareware — fake alerts designed to terrify you into calling a fake 'support' number. Real antivirus software never asks you to call a phone number. Close the browser tab immediately.",
+        explanationWrong: "This is scareware. The goal is panic. Once you call, criminals pretend to 'fix' your computer and charge you hundreds — or install real malware. Real antivirus never shows a phone number.",
+        category: 'threat'
+      },
+      {
+        text: "You're shopping online. The website URL starts with 'http://' (no S at the end). What does this mean?",
+        options: [
+          "The website is old but safe",
+          "It just means it's not popular yet",
+          "Nothing — http and https are the same thing",
+          "My connection isn't encrypted — my card details could be intercepted"
+        ],
+        correct: 3,
+        explanationCorrect: "Exactly. Without HTTPS, everything you send to that site — including card numbers, passwords, personal data — travels across the internet in plain text. Anyone monitoring the network can read it. Never buy from an http:// site.",
+        explanationWrong: "HTTP vs HTTPS matters enormously. Without the S (which stands for Secure), your data travels unencrypted. Any hacker on the same network can intercept your card details in real time.",
+        category: 'network'
+      },
+      {
+        text: "You connect to free Wi-Fi at a shopping mall. No password required. What's the safest thing to do?",
+        options: [
+          "Browse normally — it's just a shopping mall",
+          "Only check my email — that should be safe",
+          "Avoid it completely and use my mobile data",
+          "Use a VPN to encrypt my connection first"
+        ],
+        correct: 3,
+        explanationCorrect: "Right. Open Wi-Fi is a hacker's playground. Without encryption, anyone on the same network can intercept your traffic. A VPN tunnels everything through an encrypted connection — even on open networks. Option C (avoiding it) is also valid if you don't have a VPN.",
+        explanationWrong: "Open Wi-Fi has no encryption by default. Anyone nearby can intercept your traffic using basic tools. A VPN protects you by encrypting everything before it leaves your device. When in doubt, use mobile data instead.",
+        category: 'network'
+      }
+    ];
+
+    const quizTimer = document.getElementById('quiz-timer');
+    const progressLabel = document.getElementById('progress-label');
+    const progressFill = document.getElementById('progress-fill');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const explanationBox = document.getElementById('explanation-box');
+    const quizMain = document.getElementById('quiz-main');
+    const completionScreen = document.getElementById('completion-screen');
+    const finalScore = document.getElementById('final-score');
+    const finalXP = document.getElementById('final-xp');
+    const performanceMessage = document.getElementById('performance-message');
+    const retakeQuizButton = document.getElementById('retake-quiz');
+
+    const scoreArc = document.getElementById('score-arc');
+    const scoreNumber = document.getElementById('score-number');
+    const scoreLabel = document.getElementById('score-label');
+    const shareScoreButton = document.getElementById('share-score');
+    const xpCounter = document.getElementById('xp-counter');
+
+    const categoryState = {
+      phishing: 35,
+      password: 50,
+      threat: 40,
+      network: 45
+    };
+
+    const categoryRefs = {
+      phishing: { fill: '#bar-phishing', text: '#value-phishing' },
+      password: { fill: '#bar-password', text: '#value-password' },
+      threat: { fill: '#bar-threat', text: '#value-threat' },
+      network: { fill: '#bar-network', text: '#value-network' }
+    };
+
+    let currentQ = 0;
+    let score = 0;
+    let xpEarned = 0;
+    let currentScore = 42;
+    let timerInterval;
+    let timeLeft = 120;
+    let answered = false;
+
+    function showToast(message, type) {
+      let existing = document.querySelector('.toast-notification');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.textContent = message;
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(60px);
+        background: #111827;
+        border: 1px solid ${type === 'success' ? 'rgba(0,245,160,0.4)' : 'rgba(255,77,77,0.4)'};
+        border-radius: 12px;
+        padding: 0.85rem 1.5rem;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 9999;
+        transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+        opacity: 0;
+        white-space: nowrap;
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 400);
+      }, 2800);
+    }
+
+    const updateXPText = () => {
+      if (xpCounter) {
+        xpCounter.textContent = `⚡ ${xpEarned} XP earned this session`;
+      }
+    };
+
+    const updateBar = (barId, percentage, valueId) => {
+      const fill = document.querySelector(barId);
+      const valueEl = document.querySelector(valueId);
+      const clamped = Math.min(100, Math.max(0, percentage));
+      if (fill) fill.style.width = `${clamped}%`;
+      if (valueEl) valueEl.textContent = `${Math.round(clamped)}%`;
+    };
+
+    const setScoreLabel = (scoreValue) => {
+      if (!scoreLabel) return;
+      if (scoreValue <= 40) {
+        scoreLabel.textContent = 'Beginner';
+        scoreLabel.setAttribute('fill', '#ff4d4d');
+      } else if (scoreValue <= 60) {
+        scoreLabel.textContent = 'Developing';
+        scoreLabel.setAttribute('fill', '#ffb400');
+      } else if (scoreValue <= 80) {
+        scoreLabel.textContent = 'Proficient';
+        scoreLabel.setAttribute('fill', '#00d9f5');
+      } else {
+        scoreLabel.textContent = 'Expert';
+        scoreLabel.setAttribute('fill', '#00f5a0');
+      }
+    };
+
+    const updateScoreArc = (scoreValue) => {
+      if (!scoreArc) return;
+      const circumference = 471;
+      const offset = circumference - (scoreValue / 100) * circumference;
+      scoreArc.style.strokeDashoffset = String(offset);
+    };
+
+    const updateScore = (newScore) => {
+      const start = currentScore;
+      const end = Math.min(100, Math.max(0, newScore));
+      const step = end >= start ? 1 : -1;
+      let val = start;
+
+      const scoreTicker = setInterval(() => {
+        val += step;
+        if ((step > 0 && val >= end) || (step < 0 && val <= end)) {
+          val = end;
+          clearInterval(scoreTicker);
+        }
+        if (scoreNumber) scoreNumber.textContent = String(val);
+        updateScoreArc(val);
+        setScoreLabel(val);
+      }, 20);
+
+      currentScore = end;
+    };
+
+    const animateFloatingXP = () => {
+      const panel = document.getElementById('score-panel');
+      if (!panel) return;
+      const xp = document.createElement('span');
+      xp.className = 'xp-float';
+      xp.textContent = '+20 XP';
+      xp.style.right = '1.2rem';
+      xp.style.top = '1.2rem';
+      panel.appendChild(xp);
+      setTimeout(() => xp.remove(), 1000);
+    };
+
+    const getCategoryBump = (category, isCorrect) => {
+      if (category === 'phishing') return isCorrect ? 25 : 5;
+      if (category === 'password') return isCorrect ? 20 : 5;
+      if (category === 'threat') return isCorrect ? 20 : 5;
+      if (category === 'network') return isCorrect ? 15 : 5;
+      return 0;
+    };
+
+    const startTimer = () => {
+      clearInterval(timerInterval);
+      timeLeft = 120;
+      if (!quizTimer) return;
+      quizTimer.classList.remove('low');
+      quizTimer.textContent = '02:00';
+
+      timerInterval = setInterval(() => {
+        timeLeft -= 1;
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        quizTimer.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (timeLeft <= 30) {
+          quizTimer.classList.add('low');
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          showCompletion();
+        }
+      }, 1000);
+    };
+
+    const renderQuestion = (index) => {
+      if (!challengeQuestions[index] || !questionText || !optionsContainer || !progressLabel || !progressFill) return;
+
+      answered = false;
+      const q = challengeQuestions[index];
+
+      questionText.textContent = q.text;
+      progressLabel.textContent = `Question ${index + 1} of 5`;
+      progressFill.style.width = `${((index + 1) / challengeQuestions.length) * 100}%`;
+
+      explanationBox.style.display = 'none';
+      explanationBox.textContent = '';
+
+      optionsContainer.innerHTML = '';
+      q.options.forEach((option, optionIndex) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.type = 'button';
+
+        const text = document.createElement('span');
+        text.textContent = option;
+        btn.appendChild(text);
+
+        btn.addEventListener('click', () => handleAnswer(optionIndex));
+        optionsContainer.appendChild(btn);
+      });
+
+      startTimer();
+    };
+
+    const handleAnswer = (selected) => {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInterval);
+
+      const q = challengeQuestions[currentQ];
+      const correct = q.correct;
+      const isCorrect = selected === correct;
+
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correct) {
+          btn.classList.add('correct');
+          btn.insertAdjacentHTML('beforeend', '<span class="answer-icon ok">✓</span>');
+        } else if (idx === selected && !isCorrect) {
+          btn.classList.add('wrong');
+          btn.insertAdjacentHTML('beforeend', '<span class="answer-icon bad">✗</span>');
+        }
+      });
+
+      explanationBox.style.display = 'block';
+      explanationBox.style.borderLeftColor = isCorrect ? '#00f5a0' : '#ff4d4d';
+      explanationBox.textContent = isCorrect ? q.explanationCorrect : q.explanationWrong;
+
+      const bump = getCategoryBump(q.category, isCorrect);
+      categoryState[q.category] = Math.min(100, categoryState[q.category] + bump);
+      const refs = categoryRefs[q.category];
+      updateBar(refs.fill, categoryState[q.category], refs.text);
+
+      if (isCorrect) {
+        score += 1;
+        xpEarned += 20;
+        updateScore(currentScore + 10);
+        showToast('Correct! +20 XP 🎉', 'success');
+        animateFloatingXP();
+      } else {
+        updateScore(currentScore + 3);
+        showToast("Not this time — but you're learning!", 'error');
+      }
+
+      updateXPText();
+
+      const delay = isCorrect ? 1500 : 2000;
+      setTimeout(() => {
+        currentQ += 1;
+        if (currentQ < challengeQuestions.length) {
+          renderQuestion(currentQ);
+        } else {
+          showCompletion();
+        }
+      }, delay);
+    };
+
+    const showCompletion = () => {
+      clearInterval(timerInterval);
+      if (!quizMain || !completionScreen) return;
+
+      quizMain.style.display = 'none';
+      completionScreen.style.display = 'block';
+
+      if (finalScore) finalScore.textContent = `${score} / 5`;
+      if (finalXP) finalXP.textContent = `⚡ +${xpEarned} XP Earned`;
+
+      let msg = "🔥 The hackers are counting on this score. Let's change that.";
+      if (score === 5) {
+        msg = "🏆 You're a natural. Most people fail question 3.";
+      } else if (score === 4) {
+        msg = "🌟 Excellent. You'd survive most real attacks.";
+      } else if (score === 3) {
+        msg = "💪 Solid start. 3 more lessons and you're dangerous.";
+      }
+      if (performanceMessage) performanceMessage.textContent = msg;
+    };
+
+    const resetChallengeState = () => {
+      currentQ = 0;
+      score = 0;
+      xpEarned = 0;
+      currentScore = 42;
+      answered = false;
+
+      categoryState.phishing = 35;
+      categoryState.password = 50;
+      categoryState.threat = 40;
+      categoryState.network = 45;
+
+      updateScoreArc(42);
+      setScoreLabel(42);
+      if (scoreNumber) scoreNumber.textContent = '42';
+
+      updateBar('#bar-phishing', 35, '#value-phishing');
+      updateBar('#bar-password', 50, '#value-password');
+      updateBar('#bar-threat', 40, '#value-threat');
+      updateBar('#bar-network', 45, '#value-network');
+      updateXPText();
+
+      if (completionScreen) completionScreen.style.display = 'none';
+      if (quizMain) quizMain.style.display = 'block';
+      renderQuestion(0);
+    };
+
+    if (retakeQuizButton) {
+      retakeQuizButton.addEventListener('click', resetChallengeState);
+    }
+
+    if (shareScoreButton) {
+      shareScoreButton.addEventListener('click', async () => {
+        const shareText = `I scored ${currentScore}/100 on CyberQuest's security test! Think you can beat me? Try it free: cyberquest-rho.vercel.app`;
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast('Copied to clipboard! 🎉', 'success');
+        } catch (error) {
+          showToast('Copy failed. Try again.', 'error');
+        }
+      });
+    }
+
+    const downloadCopyLink = document.getElementById('downloadCopyLink');
+
+    if (downloadCopyLink) {
+      downloadCopyLink.addEventListener('click', async () => {
+        const downloadLink = 'https://cyberquest-rho.vercel.app/#download';
+        try {
+          await navigator.clipboard.writeText(downloadLink);
+          showToast('Download link copied! 🔗', 'success');
+        } catch (error) {
+          showToast('Copy failed. Try again.', 'error');
+        }
+      });
+    }
+
+    const featureScoreNumber = document.querySelector('.card-score .feature-score-number');
+    const featureScoreCard = document.querySelector('.card-score');
+
+    if (featureScoreNumber) {
+      featureScoreNumber.textContent = '0';
+    }
+
+    if (featureScoreCard && featureScoreNumber) {
+      let scoreAnimated = false;
+      const scoreObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !scoreAnimated) {
+            scoreAnimated = true;
+            let value = 0;
+            const target = 84;
+            const ticker = window.setInterval(() => {
+              value += 1;
+              featureScoreNumber.textContent = String(value);
+              if (value >= target) {
+                window.clearInterval(ticker);
+              }
+            }, 18);
+            scoreObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      scoreObserver.observe(featureScoreCard);
+    }
+
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const revealEls = document.querySelectorAll('.tool-card, .testimonial-card, .level-card, .feature-card');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, i * 60);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      revealObserver.observe(el);
+    });
+
+    document.querySelector('.logo')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.4s ease';
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+    });
+
+    if (questionText) {
+      updateXPText();
+      setScoreLabel(currentScore);
+      updateScoreArc(currentScore);
+      renderQuestion(0);
+    }
 
     const leaderboardRows = document.getElementById('leaderboardRows');
     const leaderboardToggleButtons = document.querySelectorAll('.lb-toggle-btn');
